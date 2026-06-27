@@ -15,12 +15,12 @@ const Footer: React.FC = () => (
           </p>
           <div className="social-links">
             {[
-              { icon: Mail,   href: '#' },
-              { icon: Phone,  href: '#' },
-              { icon: MapPin, href: '#' },
-              { icon: Calendar, href: '#' },
-            ].map(({ icon: Icon, href }, i) => (
-              <a key={i} href={href} className="social-link" target="_blank" rel="noreferrer">
+              { icon: Mail,   href: '#', name: 'Email link' },
+              { icon: Phone,  href: '#', name: 'Phone link' },
+              { icon: MapPin, href: '#', name: 'Map location link' },
+              { icon: Calendar, href: '#', name: 'Calendar schedule link' },
+            ].map(({ icon: Icon, href, name }, i) => (
+              <a key={i} href={href} className="social-link" target="_blank" rel="noreferrer" aria-label={name}>
                 <Icon size={16} />
               </a>
             ))}

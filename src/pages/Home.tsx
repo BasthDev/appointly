@@ -427,13 +427,15 @@ const ContactSection: React.FC = () => {
 const Home: React.FC = () => (
   <>
     <Navbar />
-    <HeroSection />
-    <AboutSection />
-    <ServicesSection />
-    <HowItWorksSection />
-    <TestimonialsSection />
-    <FAQSection />
-    <ContactSection />
+    <main id="main-content">
+      <HeroSection />
+      <AboutSection />
+      <ServicesSection />
+      <HowItWorksSection />
+      <TestimonialsSection />
+      <FAQSection />
+      <ContactSection />
+    </main>
     <Footer />
   </>
 );

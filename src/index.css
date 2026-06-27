@@ -21,9 +21,9 @@
   --glass: rgba(255,255,255,0.055);
   --glass-border: rgba(255,255,255,0.09);
 
-  --text: #f1f5f9;
-  --text-2: #94a3b8;
-  --text-3: #64748b;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
 
   --radius: 12px;
   --radius-lg: 18px;
@@ -199,14 +199,14 @@ img { max-width: 100%; display: block; }
   padding:.22rem .68rem; border-radius:999px;
   font-size:.73rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px;
 }
-.badge-pending  { background:rgba(245,158,11,.15); color:#fbbf24; border:1px solid rgba(245,158,11,.3); }
-.badge-approved { background:rgba(16,185,129,.15); color:#34d399; border:1px solid rgba(16,185,129,.3); }
-.badge-rejected { background:rgba(239,68,68,.15);  color:#f87171; border:1px solid rgba(239,68,68,.3); }
-.badge-completed{ background:rgba(59,130,246,.15); color:#60a5fa; border:1px solid rgba(59,130,246,.3); }
-.badge-active   { background:rgba(16,185,129,.15); color:#34d399; border:1px solid rgba(16,185,129,.3); }
-.badge-inactive { background:rgba(100,116,139,.12); color:#94a3b8; border:1px solid rgba(100,116,139,.25); }
-.badge-unread   { background:rgba(108,99,255,.15); color:var(--primary); border:1px solid rgba(108,99,255,.3); }
-.badge-read     { background:rgba(100,116,139,.12); color:#94a3b8; border:1px solid rgba(100,116,139,.25); }
+.badge-pending  { background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.35); }
+.badge-approved { background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
+.badge-rejected { background:rgba(239,68,68,.18);  color:#fca5a5; border:1px solid rgba(239,68,68,.35); }
+.badge-completed{ background:rgba(59,130,246,.18); color:#93c5fd; border:1px solid rgba(59,130,246,.35); }
+.badge-active   { background:rgba(16,185,129,.18); color:#34d399; border:1px solid rgba(16,185,129,.35); }
+.badge-inactive { background:rgba(100,116,139,.18); color:#cbd5e1; border:1px solid rgba(100,116,139,.35); }
+.badge-unread   { background:rgba(108,99,255,.2); color:#a78bfa; border:1px solid rgba(108,99,255,.4); }
+.badge-read     { background:rgba(100,116,139,.18); color:#cbd5e1; border:1px solid rgba(100,116,139,.35); }
 
 /* ── Tables ──────────────────────────────────────────────── */
 .table-wrap { overflow-x:auto; border-radius:var(--radius-lg); border:1px solid var(--glass-border); }
