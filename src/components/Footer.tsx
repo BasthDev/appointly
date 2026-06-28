@@ -10,8 +10,8 @@ const Footer: React.FC = () => (
         <div>
           <div className="footer-brand-name">Appointly</div>
           <p className="footer-brand-desc">
-            Your all-in-one appointment booking platform. Book premium services with ease, 
-            manage your schedule, and experience seamless scheduling.
+            Platform pemesanan janji temu all-in-one Anda. Pesan layanan premium dengan mudah,
+            kelola jadwal Anda, dan rasakan penjadwalan yang lancar.
           </p>
           <div className="social-links">
             {[
@@ -29,29 +29,29 @@ const Footer: React.FC = () => (
 
         {/* Quick Links */}
         <div>
-          <div className="footer-col-title">Quick Links</div>
+          <div className="footer-col-title">Tautan Cepat</div>
           <ul className="footer-links">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/services">Services</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/">Beranda</Link></li>
+            <li><Link to="/about">Tentang Kami</Link></li>
+            <li><Link to="/services">Layanan</Link></li>
+            <li><Link to="/contact">Kontak</Link></li>
           </ul>
         </div>
 
         {/* Services */}
         <div>
-          <div className="footer-col-title">Services</div>
+          <div className="footer-col-title">Layanan</div>
           <ul className="footer-links">
-            <li><Link to="/services">Consultation</Link></li>
-            <li><Link to="/services">Haircut & Styling</Link></li>
-            <li><Link to="/services">Full Body Massage</Link></li>
-            <li><Link to="/services">Dental Checkup</Link></li>
+            <li><Link to="/services">Konsultasi</Link></li>
+            <li><Link to="/services">Potong Rambut & Styling</Link></li>
+            <li><Link to="/services">Pijat Seluruh Tubuh</Link></li>
+            <li><Link to="/services">Pemeriksaan Gigi</Link></li>
           </ul>
         </div>
 
         {/* Contact */}
         <div>
-          <div className="footer-col-title">Contact</div>
+          <div className="footer-col-title">Kontak</div>
           <ul className="footer-links">
             <li style={{ display:'flex', alignItems:'center', gap:'.5rem' }}>
               <Mail size={13} style={{ color:'var(--primary)', flexShrink:0 }} />
@@ -71,11 +71,11 @@ const Footer: React.FC = () => (
 
       <div className="footer-bot">
         <p className="footer-bot-txt">
-          © {new Date().getFullYear()} Appointly. All rights reserved.
+          © {new Date().getFullYear()} Appointly. Hak cipta dilindungi.
         </p>
         <p className="footer-bot-txt" style={{ display:'flex', alignItems:'center', gap:'.35rem' }}>
           <Calendar size={13} style={{ color:'var(--primary)' }} />
-          Built with ❤️ for seamless scheduling
+          Dibuat dengan ❤️ untuk penjadwalan yang lancar
         </p>
       </div>
     </div>

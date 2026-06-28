@@ -13,8 +13,8 @@ const AdminCustomers: React.FC = () => {
     <AdminLayout>
       <div className="page-pad">
         <div className="page-head">
-          <h1 className="page-title">Customers</h1>
-          <p className="page-sub">View all registered customers and their booking history.</p>
+          <h1 className="page-title">Pelanggan</h1>
+          <p className="page-sub">Lihat semua pelanggan terdaftar dan riwayat pemesanan mereka.</p>
         </div>
 
         {/* Summary stat */}
@@ -22,21 +22,21 @@ const AdminCustomers: React.FC = () => {
           <div className="stat-icon si-purple"><Users size={22} /></div>
           <div className="stat-content">
             <div className="stat-value">{customers.length}</div>
-            <div className="stat-label">Total Customers</div>
+            <div className="stat-label">Total Pelanggan</div>
           </div>
         </div>
 
         {customers.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">👥</div>
-            <div className="empty-title">No customers yet</div>
-            <div className="empty-desc">Customers will appear here once they register.</div>
+            <div className="empty-title">Belum ada pelanggan</div>
+            <div className="empty-desc">Pelanggan akan muncul di sini setelah mendaftar.</div>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th>Customer</th><th>Phone</th><th>Joined</th><th>Total Bookings</th></tr>
+                <tr><th>Pelanggan</th><th>Telepon</th><th>Bergabung</th><th>Total Janji Temu</th></tr>
               </thead>
               <tbody>
                 {customers.map(c => {
@@ -58,7 +58,7 @@ const AdminCustomers: React.FC = () => {
                       <td>{c.$createdAt ? new Date(c.$createdAt).toLocaleDateString() : '—'}</td>
                       <td>
                         <span style={{ fontWeight:700, color: count > 0 ? 'var(--primary)' : 'var(--text-3)' }}>
-                          {count} booking{count !== 1 ? 's' : ''}
+                          {count} janji temu{count !== 1 ? '' : ''}
                         </span>
                       </td>
                     </tr>

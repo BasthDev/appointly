@@ -5,9 +5,9 @@ import StatusBadge from '../../components/StatusBadge';
 import { useApp } from '../../context/AppContext';
 import type { Booking } from '../../types';
 
-const TABS = ['All','Pending','Approved','Rejected','Completed'];
+const TABS = ['Semua','Menunggu','Disetujui','Ditolak','Selesai'];
 const fmt  = (d: string) =>
-  new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
 
 const AdminBookings: React.FC = () => {
   const { bookings, updateBookingStatus, deleteBooking, dataLoading } = useApp();
@@ -34,7 +34,7 @@ const AdminBookings: React.FC = () => {
   const doAction = async (id: string, action: () => Promise<void>) => {
     setLoading(id); setError('');
     try { await action(); }
-    catch { setError('Action failed. Please try again.'); }
+    catch { setError('Aksi gagal. Silakan coba lagi.'); }
     finally { setLoading(null); }
   };
 
@@ -42,8 +42,8 @@ const AdminBookings: React.FC = () => {
     <AdminLayout>
       <div className="page-pad">
         <div className="page-head">
-          <h1 className="page-title">Bookings</h1>
-          <p className="page-sub">Review, approve, and manage all customer bookings.</p>
+          <h1 className="page-title">Janji Temu</h1>
+          <p className="page-sub">Tinjau, setujui, dan kelola semua janji temu pelanggan.</p>
         </div>
 
         {error && <div className="alert alert-error mb-4"><AlertCircle size={15} />{error}</div>}
@@ -56,7 +56,7 @@ const AdminBookings: React.FC = () => {
                 {t}
                 {' '}
                 <span style={{ opacity:.7 }}>
-                  ({t === 'All' ? bookings.length : bookings.filter(b => b.status === t.toLowerCase()).length})
+                  ({t === 'Semua' ? bookings.length : bookings.filter(b => b.status === t.toLowerCase()).length})
                 </span>
               </button>
             ))}
@@ -64,7 +64,7 @@ const AdminBookings: React.FC = () => {
           <input
             type="text"
             className="form-input"
-            placeholder="Search customer or service…"
+            placeholder="Cari pelanggan atau layanan…"
             value={search}
             onChange={e => setSearch(e.target.value)}
             style={{ maxWidth:240 }}
@@ -72,17 +72,17 @@ const AdminBookings: React.FC = () => {
         </div>
 
         {dataLoading ? (
-          <div style={{ textAlign:'center', padding:'3rem', color:'var(--text-2)' }}>Loading bookings…</div>
+          <div style={{ textAlign:'center', padding:'3rem', color:'var(--text-2)' }}>Memuat janji temu…</div>
         ) : sorted.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">📋</div>
-            <div className="empty-title">No {tab !== 'All' ? tab.toLowerCase() + ' ' : ''}bookings found</div>
+            <div className="empty-title">Tidak ada {tab !== 'Semua' ? tab.toLowerCase() + ' ' : ''}janji temu ditemukan</div>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+                <tr><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr>
               </thead>
               <tbody>
                 {sorted.map(b => (
@@ -108,7 +108,7 @@ const AdminBookings: React.FC = () => {
                               disabled={loading === b.$id}
                               onClick={() => doAction(b.$id, () => updateBookingStatus(b.$id, 'approved'))}
                             >
-                              <Check size={13} /> Approve
+                              <Check size={13} /> Setujui
                             </button>
                             <button
                               className="btn btn-danger btn-sm"
@@ -116,7 +116,7 @@ const AdminBookings: React.FC = () => {
                               disabled={loading === b.$id}
                               onClick={() => doAction(b.$id, () => updateBookingStatus(b.$id, 'rejected'))}
                             >
-                              <Ban size={13} /> Reject
+                              <Ban size={13} /> Tolak
                             </button>
                           </>
                         )}
@@ -126,14 +126,14 @@ const AdminBookings: React.FC = () => {
                             disabled={loading === b.$id}
                             onClick={() => doAction(b.$id, () => updateBookingStatus(b.$id, 'completed'))}
                           >
-                            <CheckCircle size={13} /> Complete
+                            <CheckCircle size={13} /> Selesai
                           </button>
                         )}
                         <button
                           className="btn btn-danger btn-icon btn-sm"
                           title="Delete"
                           disabled={loading === b.$id}
-                          onClick={() => window.confirm('Delete this booking?') && doAction(b.$id, () => deleteBooking(b.$id))}
+                          onClick={() => window.confirm('Hapus janji temu ini?') && doAction(b.$id, () => deleteBooking(b.$id))}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -152,19 +152,19 @@ const AdminBookings: React.FC = () => {
         <div className="modal-overlay" onClick={() => setView(null)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
-              <span className="modal-title">Booking Details</span>
+              <span className="modal-title">Detail Janji Temu</span>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={() => setView(null)}>
                 <X size={18} />
               </button>
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap:'.5rem' }}>
               {[
-                { k:'Customer', v:`${view.customerName} (${view.customerEmail})` },
-                { k:'Service',  v: view.serviceName },
-                { k:'Date',     v: fmt(view.date)   },
-                { k:'Time',     v: view.time         },
-                { k:'Notes',    v: view.notes || '—' },
-                { k:'Booked',   v: new Date(view.$createdAt).toLocaleDateString() },
+                { k:'Pelanggan', v:`${view.customerName} (${view.customerEmail})` },
+                { k:'Layanan',  v: view.serviceName },
+                { k:'Tanggal',     v: fmt(view.date)   },
+                { k:'Waktu',     v: view.time         },
+                { k:'Catatan',    v: view.notes || '—' },
+                { k:'Dipesan',   v: new Date(view.$createdAt).toLocaleDateString() },
               ].map(({ k, v }) => (
                 <div key={k} className="review-row">
                   <span className="review-key">{k}</span>
@@ -180,19 +180,19 @@ const AdminBookings: React.FC = () => {
               {view.status === 'pending' && (
                 <>
                   <button className="btn btn-success" onClick={() => { doAction(view.$id, () => updateBookingStatus(view.$id,'approved')); setView(null); }}>
-                    <Check size={14} /> Approve
+                    <Check size={14} /> Setujui
                   </button>
                   <button className="btn btn-danger" onClick={() => { doAction(view.$id, () => updateBookingStatus(view.$id,'rejected')); setView(null); }}>
-                    <Ban size={14} /> Reject
+                    <Ban size={14} /> Tolak
                   </button>
                 </>
               )}
               {view.status === 'approved' && (
                 <button className="btn btn-info" onClick={() => { doAction(view.$id, () => updateBookingStatus(view.$id,'completed')); setView(null); }}>
-                  <CheckCircle size={14} /> Mark Complete
+                  <CheckCircle size={14} /> Tandai Selesai
                 </button>
               )}
-              <button className="btn btn-secondary" onClick={() => setView(null)}>Close</button>
+              <button className="btn btn-secondary" onClick={() => setView(null)}>Tutup</button>
             </div>
           </div>
         </div>

@@ -5,18 +5,32 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const TEAM = [
-  { name:'Alex Johnson', role:'Founder & CEO',     emoji:'👨‍💼' },
-  { name:'Maria Chen',   role:'Head of Operations', emoji:'👩‍💼' },
-  { name:'Sam Davis',    role:'Lead Developer',     emoji:'👨‍💻' },
+  { name:'Alex Johnson', role:'Pendiri & CEO',     emoji:'👨‍💼', bio:'10+ tahun pengalaman di industri teknologi.' },
+  { name:'Maria Chen',   role:'Kepala Operasional', emoji:'👩‍💼', bio:'Ahli dalam manajemen operasional dan layanan pelanggan.' },
+  { name:'Sam Davis',    role:'Developer Utama',     emoji:'👨‍💻', bio:'Spesialis dalam pengembangan web dan sistem backend.' },
+  { name:'Linda Wang',   role:'Manajer Produk',      emoji:'👩‍💻', bio:'Fokus pada pengalaman pengguna dan desain produk.' },
 ];
 
 const VALUES = [
-  { icon:Shield,       title:'Trust & Security',     desc:'Your data is always safe with enterprise-grade protection.' },
-  { icon:Star,         title:'Quality First',         desc:'We partner only with the best service providers.'          },
-  { icon:Clock,        title:'Your Time Matters',     desc:'Fast booking process that respects your valuable time.'    },
-  { icon:Users,        title:'Community Focused',     desc:'Built around the needs of both customers and providers.'   },
-  { icon:CheckCircle,  title:'Reliability',           desc:'99.9% uptime with real-time booking confirmations.'        },
-  { icon:Award,        title:'Certified Experts',     desc:'All providers are verified and regularly reviewed.'        },
+  { icon:Shield,       title:'Kepercayaan & Keamanan', desc:'Data Anda selalu aman dengan perlindungan tingkat perusahaan.' },
+  { icon:Star,         title:'Kualitas Utama',         desc:'Kami hanya bermitra dengan penyedia layanan jasa terbaik.'          },
+  { icon:Clock,        title:'Waktu Anda Berharga',    desc:'Proses booking cepat yang menghargai waktu berharga Anda.'    },
+  { icon:Users,        title:'Fokus Komunitas',        desc:'Didesain khusus untuk memenuhi kebutuhan pelanggan dan penyedia jasa.' },
+  { icon:CheckCircle,  title:'Keandalan Sistem',       desc:'Sistem andal 99.9% dengan konfirmasi booking waktu nyata.'        },
+  { icon:Award,        title:'Tenaga Ahli Bersertifikat', desc:'Semua penyedia jasa telah diverifikasi dan ditinjau berkala.'        },
+];
+
+const TIMELINE = [
+  { year:'2023', title:'Ide Awal', desc:'Appointly lahir dari kebutuhan akan sistem booking yang lebih baik.' },
+  { year:'2024', title:'Peluncuran Beta', desc:'Versi beta diluncurkan dengan 50 pengguna awal.' },
+  { year:'2025', title:'Ekspansi Layanan', desc:'Menambahkan lebih banyak kategori layanan dan fitur.' },
+  { year:'2026', title:'Pertumbuhan', desc:'Mencapai 500+ pelanggan aktif dan terus bertumbuh.' },
+];
+
+const TESTIMONIALS = [
+  { name:'Budi Santoso', role:'Pemilik Salon', text:'Appointly mengubah cara saya mengelola janji temu. Sangat efisien!' },
+  { name:'Siti Rahayu', role:'Pelanggan', text:'Sangat mudah digunakan. Booking jadi lebih cepat dan praktis.' },
+  { name:'Andi Wijaya', role:'Dokter Gigi', text:'Sistem yang andal untuk klinik saya. Sangat membantu operasional.' },
 ];
 
 const About: React.FC = () => (
@@ -28,13 +42,12 @@ const About: React.FC = () => (
       <div className="about-hero">
         <div className="orb" style={{ position:'absolute', width:500, height:500, background:'radial-gradient(circle,rgba(108,99,255,.22) 0%,transparent 70%)', top:-100, right:-80, borderRadius:'50%', filter:'blur(80px)', pointerEvents:'none' }} />
         <div className="container" style={{ position:'relative', zIndex:1, textAlign:'center' }}>
-          <span className="section-label">Our Story</span>
+          <span className="section-label">Cerita Kami</span>
           <h1 className="section-title" style={{ marginTop:'.5rem', marginBottom:'1rem' }}>
-            About <span className="gradient-text">Appointly</span>
+            Tentang <span className="gradient-text">Appointly</span>
           </h1>
           <p className="section-desc" style={{ margin:'0 auto', fontSize:'1.05rem', maxWidth:600 }}>
-            We're on a mission to make appointment booking effortless, transparent, and delightful 
-            for everyone involved.
+            Misi kami adalah membuat pemesanan janji temu menjadi mudah, transparan, dan menyenangkan bagi semua orang yang terlibat.
           </p>
         </div>
       </div>
@@ -44,29 +57,26 @@ const About: React.FC = () => (
         <div className="container">
           <div className="about-grid">
             <div>
-              <span className="section-label">Our Mission</span>
+              <span className="section-label">Misi Kami</span>
               <h2 style={{ fontSize:'1.85rem', fontWeight:800, margin:'.5rem 0 1rem', lineHeight:1.2 }}>
-                Simplifying the way people book services
+                Menyederhanakan cara orang memesan layanan jasa
               </h2>
               <p style={{ color:'var(--text-2)', lineHeight:1.82, marginBottom:'1.25rem', fontSize:'.95rem' }}>
-                Appointly was born from a simple frustration: booking appointments shouldn't be complicated. 
-                We spent months calling back and forth, filling out paper forms, and losing track of 
-                reservations. So we built the solution we always wanted.
+                Appointly lahir dari sebuah rasa frustrasi sederhana: memesan janji temu tidak seharusnya rumit. Kami menghabiskan banyak waktu untuk menelepon bolak-balik, mengisi formulir kertas, dan sering kehilangan catatan jadwal. Karena itu, kami membangun solusi yang selalu kami inginkan.
               </p>
               <p style={{ color:'var(--text-2)', lineHeight:1.82, fontSize:'.95rem', marginBottom:'2rem' }}>
-                Today, Appointly powers bookings for hundreds of customers and service providers, bringing 
-                clarity and convenience to every interaction.
+                Kini, Appointly mendukung pemesanan bagi ratusan pelanggan dan penyedia jasa, menghadirkan kejelasan serta kenyamanan di setiap interaksi.
               </p>
               <Link to="/register" className="btn btn-primary btn-lg">
-                Start Booking Today
+                Mulai Booking Hari Ini
               </Link>
             </div>
             <div className="about-feats">
               {[
-                { n:'500+', lbl:'Happy Clients'  },
-                { n:'4.9',  lbl:'Average Rating' },
-                { n:'4',    lbl:'Expert Services' },
-                { n:'24h',  lbl:'Support Response' },
+                { n:'500+', lbl:'Klien Puas'  },
+                { n:'4.9',  lbl:'Rating Rata-rata' },
+                { n:'4',    lbl:'Layanan Ahli' },
+                { n:'24 Jam', lbl:'Respon Dukungan' },
               ].map(({ n, lbl }) => (
                 <div key={lbl} className="about-feat" style={{ textAlign:'center' }}>
                   <div style={{ fontSize:'2rem', fontWeight:900, background:'linear-gradient(135deg,var(--primary),var(--secondary))', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', marginBottom:'.4rem' }}>{n}</div>
@@ -82,8 +92,8 @@ const About: React.FC = () => (
       <section className="section section-dark">
         <div className="container">
           <div className="section-head">
-            <span className="section-label">What We Stand For</span>
-            <h2 className="section-title">Our Values</h2>
+            <span className="section-label">Prinsip Kami</span>
+            <h2 className="section-title">Nilai-Nilai Kami</h2>
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:'1.25rem' }}>
             {VALUES.map(({ icon:Icon, title, desc }) => (
@@ -101,16 +111,58 @@ const About: React.FC = () => (
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="section-label">The People</span>
-            <h2 className="section-title">Meet Our Team</h2>
-            <p className="section-desc">The passionate team behind Appointly.</p>
+            <span className="section-label">Tim Kami</span>
+            <h2 className="section-title">Kenali Tim Kami</h2>
+            <p className="section-desc">Tim yang berdedikasi tinggi di balik pengembangan Appointly.</p>
           </div>
           <div style={{ display:'flex', justifyContent:'center', gap:'1.5rem', flexWrap:'wrap' }}>
-            {TEAM.map(({ name, role, emoji }) => (
-              <div key={name} className="card" style={{ textAlign:'center', width:200 }}>
+            {TEAM.map(({ name, role, emoji, bio }) => (
+              <div key={name} className="card" style={{ textAlign:'center', width:220, padding:'1.5rem' }}>
                 <div style={{ fontSize:'3.5rem', marginBottom:'1rem' }}>{emoji}</div>
                 <div style={{ fontWeight:700, marginBottom:'.25rem' }}>{name}</div>
-                <div style={{ fontSize:'.82rem', color:'var(--text-2)' }}>{role}</div>
+                <div style={{ fontSize:'.82rem', color:'var(--primary)', fontWeight:600, marginBottom:'.5rem' }}>{role}</div>
+                <div style={{ fontSize:'.78rem', color:'var(--text-2)', lineHeight:1.5 }}>{bio}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="section section-dark">
+        <div className="container">
+          <div className="section-head">
+            <span className="section-label">Perjalanan Kami</span>
+            <h2 className="section-title">Sejarah Appointly</h2>
+            <p className="section-desc">Dari ide sederhana menjadi platform terpercaya.</p>
+          </div>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'1.5rem' }}>
+            {TIMELINE.map(({ year, title, desc }) => (
+              <div key={year} className="card" style={{ padding:'1.5rem', position:'relative' }}>
+                <div style={{ fontSize:'2rem', fontWeight:900, color:'var(--primary)', marginBottom:'.5rem' }}>{year}</div>
+                <div style={{ fontWeight:700, marginBottom:'.5rem' }}>{title}</div>
+                <div style={{ fontSize:'.85rem', color:'var(--text-2)', lineHeight:1.6 }}>{desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="section-label">Kata Mereka</span>
+            <h2 className="section-title">Testimoni Pelanggan</h2>
+            <p className="section-desc">Apa kata pengguna tentang Appointly.</p>
+          </div>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))', gap:'1.5rem' }}>
+            {TESTIMONIALS.map(({ name, role, text }) => (
+              <div key={name} className="card" style={{ padding:'1.5rem' }}>
+                <div style={{ fontSize:'1.5rem', marginBottom:'1rem' }}>💬</div>
+                <p style={{ fontStyle:'italic', color:'var(--text)', marginBottom:'1rem', lineHeight:1.7 }}>"{text}"</p>
+                <div style={{ fontWeight:700 }}>{name}</div>
+                <div style={{ fontSize:'.82rem', color:'var(--primary)' }}>{role}</div>
               </div>
             ))}
           </div>
@@ -120,12 +172,12 @@ const About: React.FC = () => (
       {/* CTA */}
       <section className="section section-dark">
         <div className="container" style={{ textAlign:'center' }}>
-          <h2 className="section-title">Ready to get started?</h2>
+          <h2 className="section-title">Siap untuk memulai?</h2>
           <p className="section-desc" style={{ margin:'0 auto 2rem' }}>
-            Join hundreds of customers who book smarter with Appointly.
+            Bergabunglah dengan ratusan pelanggan yang memesan lebih pintar dengan Appointly.
           </p>
           <Link to="/register" className="btn btn-primary btn-lg">
-            Create Free Account
+            Buat Akun Gratis
           </Link>
         </div>
       </section>

@@ -11,14 +11,14 @@ import { useApp } from '../../context/AppContext';
 
 const COLORS = ['#6c63ff','#f72585','#4cc9f0','#10b981','#f59e0b'];
 const fmt    = (d: string) =>
-  new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short' });
 
 const BarTip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div style={{ background:'var(--bg-2)', border:'1px solid var(--glass-border)', borderRadius:'var(--radius)', padding:'.6rem .9rem', fontSize:'.82rem' }}>
       <p style={{ fontWeight:600, marginBottom:'.15rem' }}>{label}</p>
-      <p style={{ color:'var(--primary)' }}>{payload[0].value} bookings</p>
+      <p style={{ color:'var(--primary)' }}>{payload[0].value} janji temu</p>
     </div>
   );
 };
@@ -38,7 +38,7 @@ const AdminDashboard: React.FC = () => {
     d.setDate(d.getDate() - (6 - i));
     const ds = d.toISOString().split('T')[0];
     return {
-      day:      d.toLocaleDateString('en-US', { weekday:'short' }),
+      day:      d.toLocaleDateString('id-ID', { weekday:'short' }),
       bookings: bookings.filter(b => b.date === ds).length,
     };
   }), [bookings]);
@@ -59,16 +59,16 @@ const AdminDashboard: React.FC = () => {
       <div className="page-pad">
         <div className="page-head">
           <h1 className="page-title">Dashboard</h1>
-          <p className="page-sub">Your business at a glance.</p>
+          <p className="page-sub">Ringkasan bisnis Anda dalam satu pandangan.</p>
         </div>
 
         {/* Stat Cards */}
         <div className="stats-grid">
           {[
-            { label:'Total Customers',  value: customers.length, icon: Users,       cls:'si-purple' },
-            { label:"Today's Bookings", value: todayCount,       icon: Calendar,    cls:'si-pink'   },
-            { label:'Pending Review',   value: pending,          icon: Clock,       cls:'si-orange' },
-            { label:'Approved',         value: approved,         icon: CheckCircle, cls:'si-green'  },
+            { label:'Total Pelanggan',  value: customers.length, icon: Users,       cls:'si-purple' },
+            { label:"Janji Temu Hari Ini", value: todayCount,       icon: Calendar,    cls:'si-pink'   },
+            { label:'Menunggu Review',   value: pending,          icon: Clock,       cls:'si-orange' },
+            { label:'Disetujui',         value: approved,         icon: CheckCircle, cls:'si-green'  },
           ].map(({ label, value, icon: Icon, cls }) => (
             <div key={label} className="stat-card">
               <div className={`stat-icon ${cls}`}><Icon size={22} /></div>
@@ -84,7 +84,7 @@ const AdminDashboard: React.FC = () => {
         <div className="charts-grid mb-6" style={{ marginTop:'1.5rem' }}>
           {/* Weekly bar chart */}
           <div className="chart-card">
-            <div className="chart-title">📊 Bookings This Week</div>
+            <div className="chart-title">📊 Janji Temu Minggu Ini</div>
             <ResponsiveContainer width="100%" height={215}>
               <BarChart data={weekData} margin={{ top:0, right:0, left:-22, bottom:0 }}>
                 <defs>
@@ -104,11 +104,11 @@ const AdminDashboard: React.FC = () => {
 
           {/* Pie chart */}
           <div className="chart-card">
-            <div className="chart-title">🎯 Bookings by Service</div>
+            <div className="chart-title">🎯 Janji Temu per Layanan</div>
             {serviceData.length === 0 ? (
               <div className="empty-state" style={{ padding:'2.5rem 0' }}>
                 <div className="empty-ico">📋</div>
-                <div className="empty-desc">No booking data yet</div>
+                <div className="empty-desc">Belum ada data janji temu</div>
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={215}>
@@ -123,7 +123,7 @@ const AdminDashboard: React.FC = () => {
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(v, n) => [`${v} bookings`, n]}
+                    formatter={(v, n) => [`${v} janji temu`, n]}
                     contentStyle={{ background:'var(--bg-2)', border:'1px solid var(--glass-border)', borderRadius:'var(--radius)', fontSize:'.8rem' }}
                   />
                   <Legend
@@ -138,20 +138,20 @@ const AdminDashboard: React.FC = () => {
 
         {/* Recent bookings */}
         <div className="header-row">
-          <h2 style={{ fontWeight:700, fontSize:'1.05rem' }}>Recent Bookings</h2>
-          <Link to="/admin/bookings" className="btn btn-ghost btn-sm">View All →</Link>
+          <h2 style={{ fontWeight:700, fontSize:'1.05rem' }}>Janji Temu Terbaru</h2>
+          <Link to="/admin/bookings" className="btn btn-ghost btn-sm">Lihat Semua →</Link>
         </div>
 
         {recent.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">📋</div>
-            <div className="empty-title">No bookings yet</div>
+            <div className="empty-title">Belum ada janji temu</div>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th></tr>
+                <tr><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Waktu</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {recent.map(b => (

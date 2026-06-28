@@ -8,11 +8,11 @@ import { useAuth } from '../context/AuthContext';
 
 const NAV = [
   { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard'  },
-  { to: '/admin/bookings',  icon: Calendar,        label: 'Bookings'   },
-  { to: '/admin/services',  icon: Briefcase,       label: 'Services'   },
-  { to: '/admin/customers', icon: Users,           label: 'Customers'  },
-  { to: '/admin/messages',  icon: MessageSquare,   label: 'Messages'   },
-  { to: '/admin/settings',  icon: Settings,        label: 'Settings'   },
+  { to: '/admin/bookings',  icon: Calendar,        label: 'Janji Temu' },
+  { to: '/admin/services',  icon: Briefcase,       label: 'Layanan Jasa' },
+  { to: '/admin/customers', icon: Users,           label: 'Pelanggan'  },
+  { to: '/admin/messages',  icon: MessageSquare,   label: 'Pesan Masuk'   },
+  { to: '/admin/settings',  icon: Settings,        label: 'Pengaturan'   },
 ];
 
 const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -34,7 +34,7 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <aside className={`sidebar${open ? ' open' : ''}`}>
         <div className="sb-brand">
           <div className="sb-brand-name">Appointly</div>
-          <div className="sb-brand-sub">Admin Dashboard</div>
+          <div className="sb-brand-sub">Panel Admin</div>
         </div>
 
         <nav className="sb-nav">
@@ -60,7 +60,7 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             </div>
           </div>
           <button className="btn btn-ghost w-full" style={{ justifyContent:'flex-start', gap:'.6rem' }} onClick={handleLogout}>
-            <LogOut size={16} /> Sign Out
+            <LogOut size={16} /> Keluar
           </button>
         </div>
       </aside>
@@ -71,7 +71,7 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <button className="btn btn-ghost btn-icon" onClick={() => setOpen(o => !o)}>
             <Menu size={20} />
           </button>
-          <span className="topbar-title">Admin Panel</span>
+          <span className="topbar-title">Panel Admin</span>
         </div>
         {children}
       </main>

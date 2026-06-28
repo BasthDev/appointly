@@ -30,7 +30,7 @@ const AdminMessages: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this message?')) return;
+    if (!window.confirm('Hapus pesan ini?')) return;
     setDeleting(id); setError('');
     try {
       const { databases: db, DB_ID: dbId, COLLECTIONS: cols } = await import('../../lib/appwrite');
@@ -38,7 +38,7 @@ const AdminMessages: React.FC = () => {
       await fetchMessages();
       if (view?.$id === id) setView(null);
     } catch {
-      setError('Failed to delete message.');
+      setError('Gagal menghapus pesan.');
     } finally {
       setDeleting(null);
     }
@@ -51,21 +51,21 @@ const AdminMessages: React.FC = () => {
       <div className="page-pad">
         <div className="page-head">
           <h1 className="page-title">
-            Messages
+            Pesan
             {unreadCount > 0 && (
               <span className="badge badge-unread" style={{ marginLeft:'.65rem', verticalAlign:'middle', fontSize:'.7rem' }}>
-                {unreadCount} new
+                {unreadCount} baru
               </span>
             )}
           </h1>
-          <p className="page-sub">Messages sent via the contact form.</p>
+          <p className="page-sub">Pesan yang dikirim melalui formulir kontak.</p>
         </div>
 
         {error && <div className="alert alert-error mb-4"><AlertCircle size={15} />{error}</div>}
 
         {/* Filter */}
         <div style={{ display:'flex', gap:'.4rem', marginBottom:'1.25rem' }}>
-          {[['all','All'],['unread','Unread'],['read','Read']].map(([v, label]) => (
+          {[['all','Semua'],['unread','Belum Dibaca'],['read','Dibaca']].map(([v, label]) => (
             <button key={v} className={`btn btn-sm ${filter === v ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setFilter(v as any)}>
               {label}
             </button>
@@ -75,14 +75,14 @@ const AdminMessages: React.FC = () => {
         {sorted.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">💬</div>
-            <div className="empty-title">No messages</div>
-            <div className="empty-desc">{filter === 'all' ? 'No contact messages yet.' : `No ${filter} messages.`}</div>
+            <div className="empty-title">Tidak ada pesan</div>
+            <div className="empty-desc">{filter === 'all' ? 'Belum ada pesan kontak.' : `Tidak ada pesan ${filter}.`}</div>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th>From</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                <tr><th>Dari</th><th>Subjek</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
               </thead>
               <tbody>
                 {sorted.map(m => (
@@ -104,7 +104,7 @@ const AdminMessages: React.FC = () => {
                           <Eye size={15} />
                         </button>
                         {m.status === 'unread' && (
-                          <button className="btn btn-success btn-sm" title="Mark read" onClick={() => markMessageRead(m.$id)}>
+                          <button className="btn btn-success btn-sm" title="Tandai dibaca" onClick={() => markMessageRead(m.$id)}>
                             <CheckCircle size={13} />
                           </button>
                         )}
@@ -131,14 +131,14 @@ const AdminMessages: React.FC = () => {
         <div className="modal-overlay" onClick={() => setView(null)}>
           <div className="modal" style={{ maxWidth:520 }} onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
-              <span className="modal-title">Message</span>
+              <span className="modal-title">Pesan</span>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={() => setView(null)}><X size={18} /></button>
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap:'.5rem', marginBottom:'1.25rem' }}>
               {[
-                { k:'From',    v: `${view.name} (${view.email})` },
-                { k:'Subject', v: view.subject                    },
-                { k:'Date',    v: new Date(view.$createdAt).toLocaleString() },
+                { k:'Dari',    v: `${view.name} (${view.email})` },
+                { k:'Subjek', v: view.subject                    },
+                { k:'Tanggal',    v: new Date(view.$createdAt).toLocaleString() },
               ].map(({ k, v }) => (
                 <div key={k} className="review-row">
                   <span className="review-key">{k}</span>
@@ -151,9 +151,9 @@ const AdminMessages: React.FC = () => {
             </div>
             <div className="modal-ft">
               <a href={`mailto:${view.email}?subject=Re: ${view.subject}`} className="btn btn-primary">
-                <Mail size={14} /> Reply via Email
+                <Mail size={14} /> Balas via Email
               </a>
-              <button className="btn btn-secondary" onClick={() => setView(null)}>Close</button>
+              <button className="btn btn-secondary" onClick={() => setView(null)}>Tutup</button>
             </div>
           </div>
         </div>

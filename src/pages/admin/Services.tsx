@@ -39,7 +39,7 @@ const AdminServices: React.FC = () => {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.duration.trim() || !form.price || !form.description.trim()) {
-      setError('Please fill in all required fields.');
+      setError('Mohon isi semua field yang wajib diisi.');
       return;
     }
     setSaving(true); setError('');
@@ -52,21 +52,21 @@ const AdminServices: React.FC = () => {
       }
       closeModal();
     } catch (err: any) {
-      setError(err?.message || 'Failed to save service.');
+      setError(err?.message || 'Gagal menyimpan layanan.');
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Hapus "${name}"? Tindakan ini tidak dapat dibatalkan.`)) return;
     try { await deleteService(id); }
-    catch { setError('Failed to delete service.'); }
+    catch { setError('Gagal menghapus layanan.'); }
   };
 
   const handleToggle = async (s: Service) => {
     try { await updateService(s.$id, { status: s.status === 'active' ? 'inactive' : 'active' }); }
-    catch { setError('Failed to update service status.'); }
+    catch { setError('Gagal memperbarui status layanan.'); }
   };
 
   return (
@@ -74,11 +74,11 @@ const AdminServices: React.FC = () => {
       <div className="page-pad">
         <div className="header-row">
           <div>
-            <h1 className="page-title">Services</h1>
-            <p className="page-sub">Manage what you offer to customers.</p>
+            <h1 className="page-title">Layanan Jasa</h1>
+            <p className="page-sub">Kelola apa yang Anda tawarkan kepada pelanggan.</p>
           </div>
           <button className="btn btn-primary" onClick={openAdd}>
-            <Plus size={16} /> Add Service
+            <Plus size={16} /> Tambah Layanan
           </button>
         </div>
 
@@ -87,15 +87,15 @@ const AdminServices: React.FC = () => {
         {services.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">🛠️</div>
-            <div className="empty-title">No services yet</div>
-            <div className="empty-desc" style={{ marginBottom:'1.25rem' }}>Add your first service to get started.</div>
-            <button className="btn btn-primary" onClick={openAdd}><Plus size={15} /> Add Service</button>
+            <div className="empty-title">Belum ada layanan</div>
+            <div className="empty-desc" style={{ marginBottom:'1.25rem' }}>Tambahkan layanan pertama Anda untuk memulai.</div>
+            <button className="btn btn-primary" onClick={openAdd}><Plus size={15} /> Tambah Layanan</button>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th></th><th>Name</th><th>Duration</th><th>Price</th><th>Category</th><th>Status</th><th>Actions</th></tr>
+                <tr><th></th><th>Nama</th><th>Durasi</th><th>Harga</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr>
               </thead>
               <tbody>
                 {services.map(s => (
@@ -108,7 +108,7 @@ const AdminServices: React.FC = () => {
                       </div>
                     </td>
                     <td>{s.duration}</td>
-                    <td style={{ fontWeight:700, color:'var(--primary)' }}>${s.price}</td>
+                    <td style={{ fontWeight:700, color:'var(--primary)' }}>Rp {s.price.toLocaleString('id-ID')}</td>
                     <td>{s.category || '—'}</td>
                     <td><StatusBadge status={s.status} /></td>
                     <td>
@@ -137,7 +137,7 @@ const AdminServices: React.FC = () => {
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal" style={{ maxWidth:520 }} onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
-              <span className="modal-title">{modal === 'add' ? 'Add New Service' : `Edit: ${editing?.name}`}</span>
+              <span className="modal-title">{modal === 'add' ? 'Tambah Layanan Baru' : `Edit: ${editing?.name}`}</span>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={closeModal}><X size={18} /></button>
             </div>
 
@@ -145,40 +145,40 @@ const AdminServices: React.FC = () => {
 
             <form className="modal-form" onSubmit={handleSave}>
               <div className="form-group">
-                <label className="form-label">Service Name *</label>
-                <input id="svc-name" type="text" className="form-input" placeholder="e.g. Consultation" value={form.name} onChange={setF('name')} required />
+                <label className="form-label">Nama Layanan *</label>
+                <input id="svc-name" type="text" className="form-input" placeholder="cth. Konsultasi" value={form.name} onChange={setF('name')} required />
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Duration *</label>
-                  <input id="svc-duration" type="text" className="form-input" placeholder="e.g. 60 min" value={form.duration} onChange={setF('duration')} required />
+                  <label className="form-label">Durasi *</label>
+                  <input id="svc-duration" type="text" className="form-input" placeholder="cth. 60 menit" value={form.duration} onChange={setF('duration')} required />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Price ($) *</label>
-                  <input id="svc-price" type="number" min="0" step="0.01" className="form-input" placeholder="50" value={form.price} onChange={setF('price')} required />
+                  <label className="form-label">Harga (Rp) *</label>
+                  <input id="svc-price" type="number" min="0" step="0.01" className="form-input" placeholder="50000" value={form.price} onChange={setF('price')} required />
                 </div>
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Category</label>
-                  <input id="svc-category" type="text" className="form-input" placeholder="e.g. General" value={form.category} onChange={setF('category')} />
+                  <label className="form-label">Kategori</label>
+                  <input id="svc-category" type="text" className="form-input" placeholder="cth. Umum" value={form.category} onChange={setF('category')} />
                 </div>
                 <div className="form-group">
                   <label className="form-label">Status</label>
                   <select id="svc-status" className="form-select" value={form.status} onChange={setF('status')}>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                    <option value="active">Aktif</option>
+                    <option value="inactive">Tidak Aktif</option>
                   </select>
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">Description *</label>
-                <textarea id="svc-desc" className="form-textarea" rows={3} placeholder="Describe this service…" value={form.description} onChange={setF('description')} required />
+                <label className="form-label">Deskripsi *</label>
+                <textarea id="svc-desc" className="form-textarea" rows={3} placeholder="Jelaskan layanan ini…" value={form.description} onChange={setF('description')} required />
               </div>
               <div className="modal-ft">
-                <button type="button" className="btn btn-secondary" onClick={closeModal}>Cancel</button>
+                <button type="button" className="btn btn-secondary" onClick={closeModal}>Batal</button>
                 <button id="svc-save" type="submit" className="btn btn-primary" disabled={saving}>
-                  {saving ? 'Saving…' : modal === 'add' ? 'Add Service' : 'Save Changes'}
+                  {saving ? 'Menyimpan…' : modal === 'add' ? 'Tambah Layanan' : 'Simpan Perubahan'}
                 </button>
               </div>
             </form>

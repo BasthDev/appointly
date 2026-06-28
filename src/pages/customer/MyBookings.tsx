@@ -5,9 +5,9 @@ import StatusBadge from '../../components/StatusBadge';
 import { useApp } from '../../context/AppContext';
 import type { Booking } from '../../types';
 
-const TABS = ['All','Pending','Approved','Rejected','Completed'];
+const TABS = ['Semua','Menunggu','Disetujui','Ditolak','Selesai'];
 const fmt  = (d: string) =>
-  new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
 
 const MyBookings: React.FC = () => {
   const { bookings, deleteBooking, dataLoading } = useApp();
@@ -25,14 +25,14 @@ const MyBookings: React.FC = () => {
   );
 
   const handleCancel = async (id: string) => {
-    if (!window.confirm('Cancel this booking? This cannot be undone.')) return;
+    if (!window.confirm('Batalkan janji temu ini? Tindakan ini tidak dapat dibatalkan.')) return;
     setCancelling(id);
     setError('');
     try {
       await deleteBooking(id);
       if (view?.$id === id) setView(null);
     } catch {
-      setError('Failed to cancel booking. Please try again.');
+      setError('Gagal membatalkan janji temu. Silakan coba lagi.');
     } finally {
       setCancelling(null);
     }
@@ -42,8 +42,8 @@ const MyBookings: React.FC = () => {
     <CustomerLayout>
       <div className="page-pad">
         <div className="page-head">
-          <h1 className="page-title">My Bookings</h1>
-          <p className="page-sub">Track all your appointments in one place.</p>
+          <h1 className="page-title">Janji Temu Saya</h1>
+          <p className="page-sub">Lacak semua janji temu Anda di satu tempat.</p>
         </div>
 
         {error && (
@@ -55,9 +55,9 @@ const MyBookings: React.FC = () => {
           {TABS.map(t => (
             <button key={t} className={`btn btn-sm ${tab === t ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(t)}>
               {t}
-              {t !== 'All' && (
+              {t !== 'Semua' && (
                 <span style={{ marginLeft:'.3rem', opacity:.7 }}>
-                  ({bookings.filter(b => t === 'All' || b.status === t.toLowerCase()).length})
+                  ({bookings.filter(b => t === 'Semua' || b.status === t.toLowerCase()).length})
                 </span>
               )}
             </button>
@@ -65,20 +65,20 @@ const MyBookings: React.FC = () => {
         </div>
 
         {dataLoading ? (
-          <div style={{ textAlign:'center', padding:'3rem', color:'var(--text-2)' }}>Loading bookings…</div>
+          <div style={{ textAlign:'center', padding:'3rem', color:'var(--text-2)' }}>Memuat janji temu…</div>
         ) : sorted.length === 0 ? (
           <div className="card empty-state">
             <div className="empty-ico">📅</div>
-            <div className="empty-title">No {tab !== 'All' ? tab.toLowerCase() + ' ' : ''}bookings</div>
+            <div className="empty-title">Tidak ada {tab !== 'Semua' ? tab.toLowerCase() + ' ' : ''}janji temu</div>
             <div className="empty-desc">
-              {tab === 'All' ? 'You haven\'t made any bookings yet.' : `No ${tab.toLowerCase()} bookings found.`}
+              {tab === 'Semua' ? 'Anda belum membuat janji temu.' : `Tidak ada janji temu ${tab.toLowerCase()}.`}
             </div>
           </div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
-                <tr><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+                <tr><th>Layanan</th><th>Tanggal</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr>
               </thead>
               <tbody>
                 {sorted.map(b => (
@@ -117,18 +117,18 @@ const MyBookings: React.FC = () => {
         <div className="modal-overlay" onClick={() => setView(null)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
             <div className="modal-hd">
-              <span className="modal-title">Booking Details</span>
+              <span className="modal-title">Detail Janji Temu</span>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={() => setView(null)}>
                 <X size={18} />
               </button>
             </div>
             <div style={{ display:'flex', flexDirection:'column', gap:'.5rem' }}>
               {[
-                { k:'Service',   v: view.serviceName },
-                { k:'Date',      v: fmt(view.date)   },
-                { k:'Time',      v: view.time         },
-                { k:'Notes',     v: view.notes || '—' },
-                { k:'Booked on', v: new Date(view.$createdAt).toLocaleDateString() },
+                { k:'Layanan',   v: view.serviceName },
+                { k:'Tanggal',      v: fmt(view.date)   },
+                { k:'Waktu',      v: view.time         },
+                { k:'Catatan',     v: view.notes || '—' },
+                { k:'Dipesan pada', v: new Date(view.$createdAt).toLocaleDateString() },
               ].map(({ k, v }) => (
                 <div key={k} className="review-row">
                   <span className="review-key">{k}</span>
@@ -141,14 +141,14 @@ const MyBookings: React.FC = () => {
               </div>
             </div>
             <div className="modal-ft">
-              <button className="btn btn-secondary" onClick={() => setView(null)}>Close</button>
+              <button className="btn btn-secondary" onClick={() => setView(null)}>Tutup</button>
               {view.status === 'pending' && (
                 <button
                   className="btn btn-danger"
                   onClick={() => handleCancel(view.$id)}
                   disabled={cancelling === view.$id}
                 >
-                  <Trash2 size={14} /> Cancel Booking
+                  <Trash2 size={14} /> Batalkan Janji Temu
                 </button>
               )}
             </div>

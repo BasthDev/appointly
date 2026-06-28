@@ -4,10 +4,10 @@ import { Menu, X, Calendar } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_LINKS = [
-  { to: '/',        label: 'Home'     },
-  { to: '/about',   label: 'About'    },
-  { to: '/services',label: 'Services' },
-  { to: '/contact', label: 'Contact'  },
+  { to: '/',        label: 'Beranda'     },
+  { to: '/about',   label: 'Tentang Kami' },
+  { to: '/services',label: 'Layanan' },
+  { to: '/contact', label: 'Kontak'  },
 ];
 
 const Navbar: React.FC = () => {
@@ -59,8 +59,8 @@ const Navbar: React.FC = () => {
             </button>
           ) : (
             <>
-              <Link to="/login"    className="btn btn-ghost btn-sm">Login</Link>
-              <Link to="/register" className="btn btn-primary btn-sm">Get Started</Link>
+              <Link to="/login"    className="btn btn-ghost btn-sm">Masuk</Link>
+              <Link to="/register" className="btn btn-primary btn-sm">Mulai</Link>
             </>
           )}
 
@@ -68,7 +68,7 @@ const Navbar: React.FC = () => {
           <button
             className="hamburger"
             onClick={() => setMenuOpen(o => !o)}
-            aria-label="Toggle menu"
+            aria-label="Buka menu"
           >
             {menuOpen ? <X size={22} color="var(--text)" /> : (
               <>
@@ -99,8 +99,8 @@ const Navbar: React.FC = () => {
             </button>
           ) : (
             <>
-              <Link to="/login"    className="btn btn-ghost    w-full">Login</Link>
-              <Link to="/register" className="btn btn-primary  w-full">Get Started</Link>
+              <Link to="/login"    className="btn btn-ghost    w-full">Masuk</Link>
+              <Link to="/register" className="btn btn-primary  w-full">Mulai</Link>
             </>
           )}
         </div>

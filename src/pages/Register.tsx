@@ -19,11 +19,11 @@ const Register: React.FC = () => {
     e.preventDefault();
     setError('');
     if (form.password !== form.confirm) {
-      setError('Passwords do not match.');
+      setError('Kata sandi konfirmasi tidak cocok.');
       return;
     }
     if (form.password.length < 8) {
-      setError('Password must be at least 8 characters.');
+      setError('Kata sandi minimal harus 8 karakter.');
       return;
     }
     setLoading(true);
@@ -33,9 +33,9 @@ const Register: React.FC = () => {
     } catch (err: any) {
       const msg = err?.message ?? '';
       if (msg.includes('already exists') || msg.includes('conflict')) {
-        setError('An account with this email already exists.');
+        setError('Akun dengan email ini sudah terdaftar.');
       } else {
-        setError(msg || 'Registration failed. Please try again.');
+        setError(msg || 'Pendaftaran gagal. Silakan coba lagi.');
       }
     } finally {
       setLoading(false);
@@ -50,17 +50,17 @@ const Register: React.FC = () => {
       <div className="auth-card" style={{ maxWidth: '460px' }}>
         <div style={{ marginBottom: '1.25rem' }}>
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '.4rem', fontSize: '.84rem', color: 'var(--text-2)' }}>
-            <ArrowLeft size={14} /> Back to Home
+            <ArrowLeft size={14} /> Kembali ke Beranda
           </Link>
         </div>
 
         <div className="auth-brand">
           <div className="auth-brand-name">Appointly</div>
-          <div className="auth-brand-tag">Join thousands of happy customers</div>
+          <div className="auth-brand-tag">Bergabunglah dengan ratusan pelanggan puas</div>
         </div>
 
-        <h1 className="auth-title">Create your account</h1>
-        <p className="auth-sub">Start booking appointments in minutes</p>
+        <h1 className="auth-title">Buat akun Anda</h1>
+        <p className="auth-sub">Mulai lakukan pemesanan jasa dalam hitungan menit</p>
 
         {error && (
           <div className="alert alert-error mb-4">
@@ -71,7 +71,7 @@ const Register: React.FC = () => {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Full Name</label>
+            <label className="form-label">Nama Lengkap</label>
             <div className="input-wrapper">
               <User size={16} className="input-icon" />
               <input id="reg-name" type="text" className="form-input" placeholder="John Doe"
@@ -80,29 +80,29 @@ const Register: React.FC = () => {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Email address</label>
+            <label className="form-label">Alamat Email</label>
             <div className="input-wrapper">
               <Mail size={16} className="input-icon" />
-              <input id="reg-email" type="email" className="form-input" placeholder="you@example.com"
+              <input id="reg-email" type="email" className="form-input" placeholder="nama@email.com"
                 value={form.email} onChange={set('email')} required autoComplete="email" />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Phone Number</label>
+            <label className="form-label">Nomor Telepon</label>
             <div className="input-wrapper">
               <Phone size={16} className="input-icon" />
-              <input id="reg-phone" type="tel" className="form-input" placeholder="+1 (555) 000-0000"
+              <input id="reg-phone" type="tel" className="form-input" placeholder="+62 812-3456-7890"
                 value={form.phone} onChange={set('phone')} />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Password</label>
+            <label className="form-label">Kata Sandi (Password)</label>
             <div className="input-wrapper">
               <Lock size={16} className="input-icon" />
               <input id="reg-password" type={show ? 'text' : 'password'} className="form-input"
-                placeholder="Min. 8 characters" value={form.password} onChange={set('password')}
+                placeholder="Minimal 8 karakter" value={form.password} onChange={set('password')}
                 required style={{ paddingRight:'3rem' }} autoComplete="new-password" />
               <button type="button" onClick={() => setShow(s => !s)}
                 style={{ position:'absolute', right:'.9rem', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', color:'var(--text-3)', cursor:'pointer' }}>
@@ -112,23 +112,23 @@ const Register: React.FC = () => {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Confirm Password</label>
+            <label className="form-label">Konfirmasi Kata Sandi</label>
             <div className="input-wrapper">
               <Lock size={16} className="input-icon" />
               <input id="reg-confirm" type="password" className="form-input"
-                placeholder="Repeat your password" value={form.confirm} onChange={set('confirm')}
+                placeholder="Ulangi kata sandi Anda" value={form.confirm} onChange={set('confirm')}
                 required autoComplete="new-password" />
             </div>
           </div>
 
           <button id="reg-submit" type="submit" className="btn btn-primary w-full btn-lg" disabled={loading}>
-            {loading ? 'Creating account…' : 'Create Account'}
+            {loading ? 'Mendaftarkan…' : 'Daftar Sekarang'}
           </button>
         </form>
 
         <div className="auth-footer">
-          Already have an account?{' '}
-          <Link to="/login" style={{ color:'var(--primary)', fontWeight:600 }}>Sign in</Link>
+          Sudah memiliki akun?{' '}
+          <Link to="/login" style={{ color:'var(--primary)', fontWeight:600 }}>Masuk</Link>
         </div>
       </div>
     </div>

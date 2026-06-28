@@ -41,30 +41,30 @@ const AdminSettings: React.FC = () => {
       setSaved(true);
       setTimeout(() => setSaved(false), 3500);
     } catch {
-      setError('Failed to save settings.');
+      setError('Gagal menyimpan pengaturan.');
     }
   };
 
   const FIELDS = [
-    { key:'businessName', label:'Business Name',  icon:Building2, type:'text',  placeholder:'Appointly'          },
-    { key:'phone',        label:'Phone Number',   icon:Phone,     type:'tel',   placeholder:'+1 (555) 000-0000'  },
-    { key:'email',        label:'Contact Email',  icon:Mail,      type:'email', placeholder:'contact@appointly.com' },
-    { key:'address',      label:'Address',        icon:MapPin,    type:'text',  placeholder:'123 Main St, City'   },
-    { key:'openingHours', label:'Opening Hours',  icon:Clock,     type:'text',  placeholder:'Mon–Fri: 9 AM – 6 PM' },
+    { key:'businessName', label:'Nama Bisnis',  icon:Building2, type:'text',  placeholder:'Appointly'          },
+    { key:'phone',        label:'Nomor Telepon',   icon:Phone,     type:'tel',   placeholder:'+62 812-3456-7890'  },
+    { key:'email',        label:'Email Kontak',  icon:Mail,      type:'email', placeholder:'contact@appointly.com' },
+    { key:'address',      label:'Alamat',        icon:MapPin,    type:'text',  placeholder:'123 Jalan Utama, Kota'   },
+    { key:'openingHours', label:'Jam Operasional',  icon:Clock,     type:'text',  placeholder:'Sen–Jum: 09.00 – 18.00' },
   ] as const;
 
   return (
     <AdminLayout>
       <div className="page-pad">
         <div className="page-head">
-          <h1 className="page-title">Settings</h1>
-          <p className="page-sub">Configure your business information displayed on the public site.</p>
+          <h1 className="page-title">Pengaturan</h1>
+          <p className="page-sub">Konfigurasikan informasi bisnis Anda yang ditampilkan di situs publik.</p>
         </div>
 
         <div style={{ maxWidth:580 }}>
           {saved && (
             <div className="alert alert-success mb-6">
-              <CheckCircle size={15} /> Settings saved successfully!
+              <CheckCircle size={15} /> Pengaturan berhasil disimpan!
             </div>
           )}
           {error && (
@@ -72,7 +72,7 @@ const AdminSettings: React.FC = () => {
           )}
 
           <form className="card" onSubmit={handleSave} style={{ display:'flex', flexDirection:'column', gap:'1.1rem' }}>
-            <h3 style={{ fontWeight:700, fontSize:'1rem', marginBottom:'.25rem' }}>Business Information</h3>
+            <h3 style={{ fontWeight:700, fontSize:'1rem', marginBottom:'.25rem' }}>Informasi Bisnis</h3>
             <div className="divider" style={{ margin:0 }} />
 
             {FIELDS.map(({ key, label, icon:Icon, type, placeholder }) => (
@@ -96,23 +96,23 @@ const AdminSettings: React.FC = () => {
 
             {/* Appwrite Config (read-only display) */}
             <div>
-              <h3 style={{ fontWeight:700, fontSize:.95+'rem', marginBottom:'.75rem' }}>Appwrite Configuration</h3>
+              <h3 style={{ fontWeight:700, fontSize:.95+'rem', marginBottom:'.75rem' }}>Konfigurasi Appwrite</h3>
               {[
-                { k:'Endpoint',   v: import.meta.env.VITE_APPWRITE_ENDPOINT   || 'Not set' },
-                { k:'Project ID', v: import.meta.env.VITE_APPWRITE_PROJECT_ID || 'Not set' },
+                { k:'Endpoint',   v: import.meta.env.VITE_APPWRITE_ENDPOINT   || 'Belum diatur' },
+                { k:'Project ID', v: import.meta.env.VITE_APPWRITE_PROJECT_ID || 'Belum diatur' },
                 { k:'Database',   v: import.meta.env.VITE_APPWRITE_DATABASE_ID || 'appointly_db' },
               ].map(({ k, v }) => (
                 <div key={k} className="review-row" style={{ marginBottom:'.4rem' }}>
                   <span className="review-key" style={{ fontSize:'.8rem' }}>{k}</span>
-                  <span style={{ fontSize:'.8rem', color: v === 'Not set' ? 'var(--error)' : 'var(--success)', fontWeight:600, fontFamily:'monospace' }}>
-                    {v === 'Not set' ? '⚠ ' : '✔ '}{v.length > 32 ? v.slice(0, 32) + '…' : v}
+                  <span style={{ fontSize:'.8rem', color: v === 'Belum diatur' ? 'var(--error)' : 'var(--success)', fontWeight:600, fontFamily:'monospace' }}>
+                    {v === 'Belum diatur' ? '⚠ ' : '✔ '}{v.length > 32 ? v.slice(0, 32) + '…' : v}
                   </span>
                 </div>
               ))}
             </div>
 
             <button id="settings-save" type="submit" className="btn btn-primary w-full" style={{ marginTop:'.5rem' }}>
-              <Save size={15} /> Save Settings
+              <Save size={15} /> Simpan Pengaturan
             </button>
           </form>
         </div>

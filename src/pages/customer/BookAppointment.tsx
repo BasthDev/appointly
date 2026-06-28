@@ -16,11 +16,11 @@ const getEmoji = (name: string) => {
   return '⭐';
 };
 
-const STEPS = ['Service', 'Date', 'Time', 'Review'];
+const STEPS = ['Layanan', 'Tanggal', 'Waktu', 'Review'];
 
 const fmtDate = (d: string) =>
-  new Date(d + 'T00:00:00').toLocaleDateString('en-US', {
-    weekday:'long', month:'long', day:'numeric', year:'numeric',
+  new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {
+    weekday:'long', day:'numeric', month:'long', year:'numeric',
   });
 
 const BookAppointment: React.FC = () => {
@@ -80,7 +80,7 @@ const BookAppointment: React.FC = () => {
       });
       setDone(true);
     } catch (e: any) {
-      setError(e?.message || 'Booking failed. Please try again.');
+      setError(e?.message || 'Pemesanan gagal. Silakan coba lagi.');
     } finally {
       setSubmitting(false);
     }
@@ -100,17 +100,17 @@ const BookAppointment: React.FC = () => {
             <div style={{ width:70, height:70, borderRadius:'50%', background:'rgba(16,185,129,.14)', border:'2px solid rgba(16,185,129,.3)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 1.35rem' }}>
               <CheckCircle size={30} style={{ color:'var(--success)' }} />
             </div>
-            <h2 style={{ fontWeight:800, fontSize:'1.45rem', marginBottom:'.55rem' }}>Booking Submitted!</h2>
+            <h2 style={{ fontWeight:800, fontSize:'1.45rem', marginBottom:'.55rem' }}>Pemesanan Berhasil!</h2>
             <p style={{ color:'var(--text-2)', lineHeight:1.75, marginBottom:'1.75rem', fontSize:'.92rem' }}>
-              Your <strong>{service?.name}</strong> appointment on <strong>{fmtDate(date)}</strong> at{' '}
-              <strong>{time}</strong> has been submitted successfully.<br />
-              The admin will review and approve it shortly.
+              Janji temu <strong>{service?.name}</strong> Anda pada <strong>{fmtDate(date)}</strong> pukul{' '}
+              <strong>{time}</strong> telah berhasil dikirim.<br />
+              Admin akan meninjau dan menyetujuinya segera.
             </p>
             <div style={{ display:'flex', gap:'.75rem', justifyContent:'center', flexWrap:'wrap' }}>
               <button className="btn btn-primary" onClick={() => navigate('/customer/bookings')}>
-                View My Bookings
+                Lihat Janji Temu Saya
               </button>
-              <button className="btn btn-secondary" onClick={resetForm}>Book Another</button>
+              <button className="btn btn-secondary" onClick={resetForm}>Pesan Lagi</button>
             </div>
           </div>
         </div>
@@ -123,8 +123,8 @@ const BookAppointment: React.FC = () => {
     <CustomerLayout>
       <div className="page-pad">
         <div className="page-head">
-          <h1 className="page-title">Book Appointment</h1>
-          <p className="page-sub">Follow the steps to schedule your service.</p>
+          <h1 className="page-title">Pesan Janji Temu</h1>
+          <p className="page-sub">Ikuti langkah-langkah untuk menjadwalkan layanan Anda.</p>
         </div>
 
         {/* Step indicator */}
@@ -154,9 +154,9 @@ const BookAppointment: React.FC = () => {
           {/* ── Step 1: Service ── */}
           {step === 1 && (
             <div>
-              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Select a Service</h3>
+              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Pilih Layanan</h3>
               {services.length === 0 ? (
-                <div className="empty-state"><div className="empty-ico">🔄</div><div>Loading services…</div></div>
+                <div className="empty-state"><div className="empty-ico">🔄</div><div>Memuat layanan…</div></div>
               ) : (
                 <div className="book-service-grid">
                   {services.map(s => (
@@ -172,7 +172,7 @@ const BookAppointment: React.FC = () => {
                       </div>
                       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                         <span style={{ color:'var(--primary)', fontWeight:700 }}>
-                          ${s.price}
+                          Rp {s.price.toLocaleString('id-ID')}
                         </span>
                         <span style={{ color:'var(--text-3)', fontSize:'.77rem', display:'flex', alignItems:'center', gap:'.2rem' }}>
                           <Clock size={11} />{s.duration}
@@ -188,7 +188,7 @@ const BookAppointment: React.FC = () => {
           {/* ── Step 2: Date ── */}
           {step === 2 && (
             <div>
-              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Select a Date</h3>
+              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Pilih Tanggal</h3>
 
               {/* Selected service recap */}
               <div style={{ background:'var(--surface)', border:'1px solid var(--glass-border)', borderRadius:'var(--radius-lg)', padding:'1rem 1.2rem', marginBottom:'1.35rem', display:'flex', alignItems:'center', gap:'.85rem' }}>
@@ -196,13 +196,13 @@ const BookAppointment: React.FC = () => {
                 <div>
                   <div style={{ fontWeight:700 }}>{service!.name}</div>
                   <div style={{ fontSize:'.8rem', color:'var(--text-2)' }}>
-                    ${service!.price} · {service!.duration}
+                    Rp {service!.price.toLocaleString('id-ID')} · {service!.duration}
                   </div>
                 </div>
               </div>
 
               <div className="form-group" style={{ maxWidth:260 }}>
-                <label className="form-label">Choose your date</label>
+                <label className="form-label">Pilih tanggal Anda</label>
                 <div className="input-wrapper">
                   <Calendar size={15} className="input-icon" />
                   <input
@@ -229,18 +229,18 @@ const BookAppointment: React.FC = () => {
           {/* ── Step 3: Time ── */}
           {step === 3 && (
             <div>
-              <h3 style={{ fontWeight:700, marginBottom:'.4rem' }}>Select a Time</h3>
+              <h3 style={{ fontWeight:700, marginBottom:'.4rem' }}>Pilih Waktu</h3>
               <p style={{ color:'var(--text-2)', fontSize:'.84rem', marginBottom:'1.25rem' }}>
-                Available slots for <strong>{fmtDate(date)}</strong>
+                Slot tersedia untuk <strong>{fmtDate(date)}</strong>
               </p>
               {slotsLoading ? (
                 <div style={{ textAlign:'center', padding:'2rem' }}>
-                  <LoadingSpinner /><p style={{ color:'var(--text-2)', fontSize:'.84rem', marginTop:'.75rem' }}>Checking availability…</p>
+                  <LoadingSpinner /><p style={{ color:'var(--text-2)', fontSize:'.84rem', marginTop:'.75rem' }}>Memeriksa ketersediaan…</p>
                 </div>
               ) : slots.length === 0 ? (
                 <div className="alert alert-error">
                   <AlertCircle size={15} />
-                  No available slots for this date. Please go back and select a different date.
+                  Tidak ada slot tersedia untuk tanggal ini. Silakan kembali dan pilih tanggal lain.
                 </div>
               ) : (
                 <>
@@ -256,7 +256,7 @@ const BookAppointment: React.FC = () => {
                     ))}
                   </div>
                   <p style={{ color:'var(--text-3)', fontSize:'.77rem', marginTop:'.9rem' }}>
-                    ● Only showing available slots. Booked times are hidden.
+                    ● Hanya menampilkan slot tersedia. Waktu yang sudah dipesan disembunyikan.
                   </p>
                 </>
               )}
@@ -266,16 +266,16 @@ const BookAppointment: React.FC = () => {
           {/* ── Step 4: Notes & Review ── */}
           {step === 4 && (
             <div>
-              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Review & Confirm</h3>
+              <h3 style={{ fontWeight:700, marginBottom:'1.2rem' }}>Review & Konfirmasi</h3>
 
               {/* Summary */}
               <div style={{ display:'flex', flexDirection:'column', gap:'.5rem', marginBottom:'1.4rem' }}>
                 {[
-                  { k:'Service',  v:`${getEmoji(service!.name)} ${service!.name}` },
-                  { k:'Price',    v:`$${service!.price}`          },
-                  { k:'Duration', v: service!.duration            },
-                  { k:'Date',     v: fmtDate(date)                },
-                  { k:'Time',     v: time                         },
+                  { k:'Layanan',  v:`${getEmoji(service!.name)} ${service!.name}` },
+                  { k:'Harga',    v:`Rp ${service!.price.toLocaleString('id-ID')}`          },
+                  { k:'Durasi', v: service!.duration            },
+                  { k:'Tanggal',     v: fmtDate(date)                },
+                  { k:'Waktu',     v: time                         },
                 ].map(({ k, v }) => (
                   <div key={k} className="review-row">
                     <span className="review-key">{k}</span>
@@ -285,11 +285,11 @@ const BookAppointment: React.FC = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Additional Notes (optional)</label>
+                <label className="form-label">Catatan Tambahan (opsional)</label>
                 <textarea
                   id="book-notes"
                   className="form-textarea"
-                  placeholder="Any special requests, preferences, or info for the service provider…"
+                  placeholder="Permintaan khusus, preferensi, atau info untuk penyedia layanan…"
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
                   rows={3}
@@ -308,18 +308,18 @@ const BookAppointment: React.FC = () => {
           <div style={{ display:'flex', justifyContent:'space-between', marginTop:'1.75rem', gap:'.75rem' }}>
             {step > 1 ? (
               <button className="btn btn-secondary" onClick={goPrev}>
-                <ChevronLeft size={15} /> Back
+                <ChevronLeft size={15} /> Kembali
               </button>
             ) : <div />}
 
             {step < 4 ? (
               <button className="btn btn-primary" onClick={goNext} disabled={!canNext()}>
-                Continue <ChevronRight size={15} />
+                Lanjut <ChevronRight size={15} />
               </button>
             ) : (
               <button className="btn btn-primary" onClick={handleSubmit} disabled={submitting}>
                 <CheckCircle size={15} />
-                {submitting ? 'Submitting…' : 'Book Now'}
+                {submitting ? 'Mengirim…' : 'Pesan Sekarang'}
               </button>
             )}
           </div>

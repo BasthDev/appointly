@@ -18,7 +18,7 @@ const ForgotPassword: React.FC = () => {
       await account.createRecovery(email, `${window.location.origin}/reset-password`);
       setSent(true);
     } catch (err: any) {
-      setError(err?.message || 'Failed to send recovery email. Please try again.');
+      setError(err?.message || 'Gagal mengirim email pemulihan. Silakan coba lagi.');
     } finally {
       setLoading(false);
     }
@@ -39,20 +39,20 @@ const ForgotPassword: React.FC = () => {
             <div style={{ width:64, height:64, borderRadius:'50%', background:'rgba(16,185,129,.15)', border:'2px solid rgba(16,185,129,.3)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 1.25rem' }}>
               <CheckCircle size={28} style={{ color:'var(--success)' }} />
             </div>
-            <h2 style={{ fontSize:'1.35rem', fontWeight:800, marginBottom:'.5rem' }}>Check your email</h2>
+            <h2 style={{ fontSize:'1.35rem', fontWeight:800, marginBottom:'.5rem' }}>Periksa email Anda</h2>
             <p style={{ color:'var(--text-2)', fontSize:'.88rem', marginBottom:'2rem', lineHeight:1.7 }}>
-              We've sent a password recovery link to <strong>{email}</strong>. 
-              Check your inbox and follow the instructions.
+              Kami telah mengirimkan tautan pemulihan kata sandi ke <strong>{email}</strong>.
+              Periksa kotak masuk Anda dan ikuti instruksi yang diberikan.
             </p>
             <Link to="/login" className="btn btn-primary w-full">
-              Back to Login
+              Kembali ke Login
             </Link>
           </div>
         ) : (
           <>
-            <h1 className="auth-title">Forgot password?</h1>
+            <h1 className="auth-title">Lupa kata sandi?</h1>
             <p className="auth-sub">
-              Enter your email and we'll send you a recovery link.
+              Masukkan email Anda dan kami akan mengirimkan tautan pemulihan.
             </p>
 
             {error && (
@@ -64,7 +64,7 @@ const ForgotPassword: React.FC = () => {
 
             <form className="auth-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label className="form-label">Email address</label>
+                <label className="form-label">Alamat Email</label>
                 <div className="input-wrapper">
                   <Mail size={16} className="input-icon" />
                   <input
@@ -80,13 +80,13 @@ const ForgotPassword: React.FC = () => {
               </div>
 
               <button id="forgot-submit" type="submit" className="btn btn-primary w-full btn-lg" disabled={loading}>
-                {loading ? 'Sending…' : 'Send Recovery Link'}
+                {loading ? 'Mengirim…' : 'Kirim Tautan Pemulihan'}
               </button>
             </form>
 
             <div className="auth-footer">
               <Link to="/login" style={{ color:'var(--text-2)', display:'inline-flex', alignItems:'center', gap:'.3rem' }}>
-                <ArrowLeft size={14} /> Back to login
+                <ArrowLeft size={14} /> Kembali ke login
               </Link>
             </div>
           </>
